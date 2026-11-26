@@ -1,0 +1,52 @@
+{
+  "name": "hrms-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Human Resource Management System",
+  "workspaces": [
+    "server",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm:dev -w @hrms/server\" \"npm:dev -w @hrms/web\"",
+    "dev:api": "npm run dev -w @hrms/server",
+    "dev:web": "npm run dev -w @hrms/web",
+    "build": "npm run build -w @hrms/server && npm run build -w @hrms/web",
+    "start": "npm run start -w @hrms/server",
+    "test": "npm run test -w @hrms/server && npm run test -w @hrms/web",
+    "test:api": "npm run test -w @hrms/server",
+    "test:web": "npm run test -w @hrms/web",
+    "lint": "npm run lint -w @hrms/server && npm run lint -w @hrms/web",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\"",
+    "db:generate": "prisma generate --schema server/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema server/prisma/schema.prisma",
+    "db:deploy": "prisma migrate deploy --schema server/prisma/schema.prisma",
+    "db:reset": "prisma migrate reset --schema server/prisma/schema.prisma --force",
+    "db:seed": "tsx server/prisma/seed.ts",
+    "db:studio": "prisma studio --schema server/prisma/schema.prisma",
+    "docker:db": "docker compose up -d postgres",
+    "docker:db:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "prettier": "^3.6.2",
+    "prisma": "^6.16.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.74.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "esbuild@0.28.2": true,
+    "prisma@6.19.3": true
+  }
+}

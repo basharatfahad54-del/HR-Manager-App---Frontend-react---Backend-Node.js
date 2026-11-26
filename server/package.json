@@ -1,0 +1,41 @@
+{
+  "name": "@hrms/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "npm run db:generate && tsc -p tsconfig.json && node scripts/copy-generated.mjs",
+    "start": "node dist/server.js",
+    "test": "npm run test:setup && cross-env NODE_ENV=test DATABASE_URL=file:./test.db vitest run --pool=forks",
+    "test:watch": "npm run test:setup && cross-env NODE_ENV=test DATABASE_URL=file:./test.db vitest --pool=forks",
+    "test:setup": "node scripts/prepare-test-schema.mjs && cross-env DATABASE_URL=file:./test.db prisma db push --schema prisma/schema.test.prisma --skip-generate --force-reset && cross-env DATABASE_URL=file:./test.db prisma generate --schema prisma/schema.test.prisma && cross-env NODE_ENV=test DATABASE_URL=file:./test.db tsx prisma/seed.ts",
+    "db:generate": "prisma generate --schema prisma/schema.prisma",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.2",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "zod": "^4.1.9"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^22.18.3",
+    "@types/supertest": "^6.0.3",
+    "cross-env": "^10.1.0",
+    "supertest": "^7.1.4",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
